@@ -1,4 +1,5 @@
 ﻿using Falco.Modelli;
+using FatturaElettronica;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -36,7 +37,7 @@ namespace Falco
             }
             catch (Exception ex)
             {
-                Utility.MessaggioErrore(Utility.Errore+ ex.Message);
+                Utility.MessaggioErrore(Utility.Errore + ex.Message);
             }
             finally
             {
@@ -251,10 +252,13 @@ namespace Falco
                 else if (xmlContent.Contains("FatturaElettronicaSemplificata"))
                 {
                     //Funzione per quella semplificata
+                    var fattura = LeggiFatturaSemplificataXml(TxtPercorsoCartella.Text.Trim());
+                    TxtIndirizzo.Text = fattura.FatturaElettronicaHeader.CessionarioCommittente.AltriDatiIdentificativi.Sede.Indirizzo + " " + fattura.FatturaElettronicaHeader.CessionarioCommittente.AltriDatiIdentificativi.Sede.CAP + " " + fattura.FatturaElettronicaHeader.CessionarioCommittente.AltriDatiIdentificativi.Sede.Comune;
+                    TxtIndirizzoCliente.Text = fattura.FatturaElettronicaHeader.CedentePrestatore.Sede.Indirizzo + " " + fattura.FatturaElettronicaHeader.CedentePrestatore.Sede.CAP + " " + fattura.FatturaElettronicaHeader.CedentePrestatore.Sede.Comune;
 
                 }
-                
-               
+
+
             }
             catch (Exception ex)
             {
@@ -283,6 +287,23 @@ namespace Falco
 
 
         }
+
+        public FatturaElettronicaSemplificataType LeggiFatturaSemplificataXml(string percorsoFile)
+        {
+            //Verifico il tipo di fattura (fattura elettronica oppure Semplificata)
+
+            XmlSerializer serializer = new XmlSerializer(typeof(FatturaElettronicaSemplificataType));
+
+            using (StreamReader reader = new StreamReader(percorsoFile))
+            {
+                return (FatturaElettronicaSemplificataType)serializer.Deserialize(reader);
+            }
+
+
+        }
+
+
+
         // Trasforma la tua classe C# in un file XML pronto per lo SDI
         public void CreaFatturaXml(FatturaElettronicaType fattura, string percorsoFile)
         {

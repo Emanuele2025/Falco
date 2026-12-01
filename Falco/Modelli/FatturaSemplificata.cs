@@ -22,7 +22,7 @@ namespace FatturaElettronica {
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.0")]
     [System.Xml.Serialization.XmlRootAttribute("FatturaElettronicaSemplificata", Namespace="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.0", IsNullable=false)]
-    public partial class FatturaElettronicaType {
+    public partial class FatturaElettronicaSemplificataType {
         
         private FatturaElettronicaHeaderType fatturaElettronicaHeaderField;
         
