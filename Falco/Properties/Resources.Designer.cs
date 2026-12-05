@@ -73,6 +73,16 @@ namespace Falco.Properties {
         /// <summary>
         ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap elimina {
+            get {
+                object obj = ResourceManager.GetObject("elimina", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Esci {
             get {
                 object obj = ResourceManager.GetObject("Esci", resourceCulture);
@@ -96,6 +106,16 @@ namespace Falco.Properties {
         internal static System.Drawing.Bitmap Informazioni {
             get {
                 object obj = ResourceManager.GetObject("Informazioni", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap modifica_uxwing {
+            get {
+                object obj = ResourceManager.GetObject("modifica_uxwing", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
